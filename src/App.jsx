@@ -13,6 +13,7 @@ import Assistant from "./pages/Assistant.jsx";
 import History from "./pages/History.jsx";
 import Emergency from "./pages/Emergency.jsx";
 import Nearby from "./pages/Nearby.jsx";
+// 
 
 function Protected({ children }) {
   const { patient, checking } = useAuth();
