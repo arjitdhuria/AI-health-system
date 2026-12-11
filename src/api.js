@@ -1,5 +1,9 @@
 const TOKEN_KEY = "aihealth.token";
 
+// Where the backend lives. Empty = same site (the backend serves this app). When the frontend is hosted on its
+// own (e.g. Vercel), set VITE_API_URL to the backend address, e.g. https://ai-health-system.onrender.com
+const API_BASE = ((import.meta.env && import.meta.env.VITE_API_URL) || "").replace(/\/+$/, "");
+
 export function getToken() {
   try { return localStorage.getItem(TOKEN_KEY); } catch { return null; }
 }
@@ -31,7 +35,7 @@ function detailText(detail) {
 }
 
 export async function api(path, { method = "GET", body, params, auth = true } = {}) {
-  const url = new URL(`/api${path}`, window.location.origin);
+  const url = new URL(`${API_BASE}/api${path}`, window.location.origin);
   if (params) {
     Object.entries(params).forEach(([k, v]) => {
       if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
@@ -65,7 +69,7 @@ export async function apiUpload(path, formData) {
   if (token) headers.Authorization = `Bearer ${token}`;
   let res;
   try {
-    res = await fetch(`/api${path}`, { method: "POST", headers, body: formData });
+    res = await fetch(`${API_BASE}/api${path}`, { method: "POST", headers, body: formData });
   } catch {
     throw new ApiError(null, 0, "network");
   }
